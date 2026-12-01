@@ -200,8 +200,8 @@ silent.
   `ObservabilitySink`).
 - **ND-19 [Settled]** Packaging & distribution: dual CJS + ESM build with bundled `.d.ts` (plain-JS
   CommonJS consumers fully supported, no top-level await in CJS); repo `openrobops/iso21423`;
-  publish to GitHub Packages first, public npmjs at API stability (target 1.0 when the standard
-  leaves FDIS); semver `0.x` meanwhile; the `/v1` topic namespace version is independent of the
+  published to public npmjs from 0.1.1 (GitHub Packages for 0.1.0 only; moved early so consumers
+  install without a token), with 1.0 when the standard leaves FDIS; semver `0.x` meanwhile; the `/v1` topic namespace version is independent of the
   package version. The OpenRobOps bridge lives inside `oro/ingest` (see
   [oro_integration.md](oro_integration.md)).
 
