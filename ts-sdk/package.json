@@ -1,6 +1,6 @@
 {
   "name": "@openrobops/iso21423",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "TypeScript SDK implementing ISO 21423 — Industrial mobile robots: communications and interoperability (MQTT + JSON)",
   "license": "Apache-2.0",
   "repository": { "type": "git", "url": "git+https://github.com/OpenRobOps/iso21423.git", "directory": "ts-sdk" },
