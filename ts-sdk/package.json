@@ -3,71 +3,25 @@
   "version": "0.1.2",
   "description": "TypeScript SDK implementing ISO 21423 — Industrial mobile robots: communications and interoperability (MQTT + JSON)",
   "license": "Apache-2.0",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/OpenRobOps/iso21423.git",
-    "directory": "ts-sdk"
-  },
-  "publishConfig": {
-    "access": "public"
-  },
-  "engines": {
-    "node": ">=22"
-  },
+  "repository": { "type": "git", "url": "git+https://github.com/OpenRobOps/iso21423.git", "directory": "ts-sdk" },
+  "publishConfig": { "access": "public" },
+  "engines": { "node": ">=22" },
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
-    },
-    "./types": {
-      "types": "./dist/types.d.ts",
-      "import": "./dist/types.js",
-      "require": "./dist/types.cjs"
-    },
-    "./schema": {
-      "types": "./dist/schema.d.ts",
-      "import": "./dist/schema.js",
-      "require": "./dist/schema.cjs"
-    },
-    "./topics": {
-      "types": "./dist/topics.d.ts",
-      "import": "./dist/topics.js",
-      "require": "./dist/topics.cjs"
-    },
-    "./geometry": {
-      "types": "./dist/geometry.d.ts",
-      "import": "./dist/geometry.js",
-      "require": "./dist/geometry.cjs"
-    },
-    "./session": {
-      "types": "./dist/session.d.ts",
-      "import": "./dist/session.js",
-      "require": "./dist/session.cjs"
-    },
-    "./core": {
-      "types": "./dist/core.d.ts",
-      "import": "./dist/core.js",
-      "require": "./dist/core.cjs"
-    },
-    "./gateway": {
-      "types": "./dist/gateway.d.ts",
-      "import": "./dist/gateway.js",
-      "require": "./dist/gateway.cjs"
-    },
-    "./testing": {
-      "types": "./dist/testing.d.ts",
-      "import": "./dist/testing.js",
-      "require": "./dist/testing.cjs"
-    }
+    ".":          { "types": "./dist/index.d.ts",    "import": "./dist/index.js",    "require": "./dist/index.cjs" },
+    "./types":    { "types": "./dist/types.d.ts",    "import": "./dist/types.js",    "require": "./dist/types.cjs" },
+    "./schema":   { "types": "./dist/schema.d.ts",   "import": "./dist/schema.js",   "require": "./dist/schema.cjs" },
+    "./topics":   { "types": "./dist/topics.d.ts",   "import": "./dist/topics.js",   "require": "./dist/topics.cjs" },
+    "./geometry": { "types": "./dist/geometry.d.ts", "import": "./dist/geometry.js", "require": "./dist/geometry.cjs" },
+    "./session":  { "types": "./dist/session.d.ts",  "import": "./dist/session.js",  "require": "./dist/session.cjs" },
+    "./core":     { "types": "./dist/core.d.ts",     "import": "./dist/core.js",     "require": "./dist/core.cjs" },
+    "./gateway":  { "types": "./dist/gateway.d.ts",  "import": "./dist/gateway.js",  "require": "./dist/gateway.cjs" },
+    "./testing":  { "types": "./dist/testing.d.ts",  "import": "./dist/testing.js",  "require": "./dist/testing.cjs" }
   },
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
   "scripts": {
     "build": "tsup",
     "test": "vitest run --exclude 'test/live/**'",
@@ -77,9 +31,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint ."
   },
-  "peerDependencies": {
-    "mqtt": "^5.0.0"
-  },
+  "peerDependencies": { "mqtt": "^5.0.0" },
   "dependencies": {
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1",
