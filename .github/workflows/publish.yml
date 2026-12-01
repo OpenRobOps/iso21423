@@ -1,7 +1,8 @@
 name: Publish
 
 # Tag vX.Y.Z (matching ts-sdk/package.json) to publish @openrobops/iso21423 to npmjs.
-# npm trusts this workflow + the `npm` environment (trusted publishing, with provenance);
+# npm trusts this workflow + the `npm` environment (trusted publishing, with provenance)
+# to stage releases;
 # no token is stored.
 on:
   push:
@@ -39,4 +40,6 @@ jobs:
           test "$TAG" = "$PKG" || { echo "tag $TAG != package version $PKG"; exit 1; }
       - run: npm test
       - run: npm run build
-      - run: npm publish
+      # Staged publishing: CI uploads, a maintainer approves with 2FA on npmjs.com
+      # (or `npm stage approve <id>`) before the version goes live.
+      - run: npm stage publish
