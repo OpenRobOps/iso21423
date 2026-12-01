@@ -1,12 +1,14 @@
 name: Publish
 
+# Tag vX.Y.Z (matching ts-sdk/package.json) to publish @openrobops/iso21423 to npmjs.
+# npm trusts this workflow + the `npm` environment (trusted publishing, with provenance);
+# no token is stored.
 on:
   push:
     tags: ['v*']
 
 permissions:
   contents: read
-  packages: write
 
 defaults:
   run:
@@ -15,6 +17,10 @@ defaults:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -22,8 +28,9 @@ jobs:
           node-version-file: ts-sdk/.nvmrc
           cache: npm
           cache-dependency-path: ts-sdk/package-lock.json
-          registry-url: https://npm.pkg.github.com
-          scope: '@openrobops'
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm >= 11.5.1; Node 22 ships npm 10.
+      - run: npm install -g npm@11
       - run: npm ci
       - name: Tag must match package.json version
         run: |
@@ -33,5 +40,3 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

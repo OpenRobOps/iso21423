@@ -38,16 +38,7 @@ controller in Node.js can use it.
 
 ## Install
 
-Requires Node.js ≥ 22. The package is published to GitHub Packages under `@openrobops`
-(public npmjs publication follows API stability):
-
-```ini
-# .npmrc
-@openrobops:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
-```
-
-`GITHUB_TOKEN` needs `read:packages`, even for public packages. Then:
+Requires Node.js ≥ 22. The package is published to npmjs:
 
 ```sh
 npm install @openrobops/iso21423 mqtt
